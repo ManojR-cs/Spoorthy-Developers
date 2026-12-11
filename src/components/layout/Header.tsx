@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ALL_NAV_ITEMS, MORE_NAV_ITEMS, PRIMARY_NAV_ITEMS } from "@/data/navigation";
-import { BRAND_INFO } from "@/data/siteContent";
 import { SECTION_IDS } from "@/lib/constants";
 
 export function Header() {
@@ -95,17 +94,21 @@ export function Header() {
         <a
           href={`#${SECTION_IDS.hero}`}
           onClick={() => setIsMobileOpen(false)}
-          className="group inline-flex items-center rounded-lg bg-ivory-50/95 px-2.5 py-1.5 shadow-sm ring-1 ring-gold-400/30 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
+          className="header-brand group inline-flex min-w-0 items-center gap-2.5 rounded-lg px-1 py-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 sm:gap-3"
           aria-label="Spoorthy Developers — Back to top"
         >
           <Image
-            src={BRAND_INFO.logoPath}
+            src="/assets/brand/logo-mark.png"
             alt="Spoorthy Developers Tumakuru"
-            width={175}
+            width={40}
             height={40}
             priority
-            className="h-7 w-auto sm:h-8"
+            className="header-brand-mark h-8 w-8 shrink-0 sm:h-9 sm:w-9"
           />
+          <span className="header-brand-copy flex min-w-0 flex-col leading-none">
+            <span className="header-brand-name font-display">Spoorthy</span>
+            <span className="header-brand-descriptor">D E V E L O P E R S</span>
+          </span>
         </a>
 
         {/* Desktop Navigation */}

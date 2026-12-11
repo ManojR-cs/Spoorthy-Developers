@@ -9,52 +9,57 @@ export function OurJourney() {
       className="scroll-mt-24 border-t border-gold-400/15 bg-navy-900 py-16 text-ivory-50 sm:py-20 lg:py-20"
     >
       <div className="container-editorial">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-6" data-reveal="left">
-            <SectionHeading
-              eyebrow={JOURNEY_CONTENT.eyebrow}
-              title={JOURNEY_CONTENT.heading}
-              intro={JOURNEY_CONTENT.subheading}
-              theme="dark"
-            />
-            <div data-reveal="up" className="mt-6 space-y-4 text-base leading-relaxed text-ivory-200/80">
-              {JOURNEY_CONTENT.narrative.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
+        <SectionHeading
+          eyebrow={JOURNEY_CONTENT.eyebrow}
+          title={JOURNEY_CONTENT.heading}
+          intro={JOURNEY_CONTENT.subheading}
+          theme="dark"
+        />
 
-          <div className="lg:col-span-6">
-            <div className="space-y-4">
-              {JOURNEY_CONTENT.principles.map((principle, index) => (
+        <div data-reveal="up" className="mt-7 max-w-4xl space-y-4 text-base leading-relaxed text-ivory-200/80">
+          {JOURNEY_CONTENT.narrative.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+
+        <div className="journey-timeline mt-12 lg:mt-16">
+          <ol className="journey-timeline__list">
+            {JOURNEY_CONTENT.principles.map((principle, index) => (
+              <li
+                key={principle.title}
+                className="journey-timeline__item"
+              >
+                <span className="journey-timeline__marker" aria-hidden="true" />
                 <div
-                  key={principle.title}
-                  data-reveal="auto"
-                  data-reveal-delay={String((index % 4) + 1)}
-                  className="luxury-card luxury-card-dark rounded-2xl border border-gold-400/20 bg-navy-950/60 p-6"
+                  className="journey-timeline__copy"
+                  data-reveal={index % 2 === 0 ? "left" : "right"}
+                  data-reveal-delay={String(index + 1)}
                 >
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-gold-300">
-                      0{index + 1}
-                    </span>
-                    <h3 className="font-display text-xl font-semibold text-ivory-50">
-                      {principle.title}
-                    </h3>
-                  </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ivory-200/80 sm:text-base">
+                  <p className="journey-timeline__number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-gold-300">
+                    Guiding principle
+                  </p>
+                  <h3 className="mt-2 font-display text-2xl font-semibold text-ivory-50 sm:text-3xl">
+                    {principle.title}
+                  </h3>
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-ivory-200/80 sm:text-base">
                     {principle.description}
                   </p>
                 </div>
-              ))}
-            </div>
-
-            <blockquote data-reveal="auto" data-reveal-delay="1" className="luxury-card luxury-card-dark mt-6 rounded-2xl border border-gold-400/30 bg-navy-800/40 p-6">
-              <p className="font-display text-lg italic leading-relaxed text-ivory-100">
-                &ldquo;{JOURNEY_CONTENT.closingQuote}&rdquo;
-              </p>
-            </blockquote>
-          </div>
+              </li>
+            ))}
+          </ol>
         </div>
+
+        <blockquote data-reveal="up" className="journey-closing-quote mx-auto mt-12 max-w-4xl text-center lg:mt-16">
+          <p className="font-display text-xl italic leading-relaxed text-ivory-100 sm:text-2xl lg:text-3xl">
+            <span className="editorial-quote-mark" aria-hidden="true">“</span>
+            {JOURNEY_CONTENT.closingQuote}
+            <span className="editorial-quote-mark" aria-hidden="true">”</span>
+          </p>
+        </blockquote>
       </div>
     </section>
   );

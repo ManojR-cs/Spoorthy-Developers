@@ -87,35 +87,38 @@ export function AboutUs() {
         </div>
 
         {/* Vision, Mission & Core Values */}
-        <div className="mt-10 grid gap-6 lg:mt-12 lg:grid-cols-3">
-          <div data-reveal="auto" data-reveal-delay="1" className="luxury-card rounded-2xl border border-ivory-200 bg-white p-7 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">
-              Vision
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-ink-900">
-              {ABOUT_CONTENT.vision}
-            </p>
+        <div className="about-principles mt-10 lg:mt-12">
+          <div className="grid gap-8 md:grid-cols-2 md:gap-10">
+            <figure data-reveal="left" className="about-principle">
+              <figcaption className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">
+                Vision
+              </figcaption>
+              <blockquote className="mt-3 max-w-xl font-display text-xl leading-relaxed text-navy-900 sm:text-2xl lg:text-[1.7rem]">
+                <span className="editorial-quote-mark" aria-hidden="true">“</span>
+                {ABOUT_CONTENT.vision}
+                <span className="editorial-quote-mark" aria-hidden="true">”</span>
+              </blockquote>
+            </figure>
+
+            <figure data-reveal="right" className="about-principle">
+              <figcaption className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">
+                Mission
+              </figcaption>
+              <blockquote className="mt-3 max-w-xl font-display text-xl leading-relaxed text-navy-900 sm:text-2xl lg:text-[1.7rem]">
+                <span className="editorial-quote-mark" aria-hidden="true">“</span>
+                {ABOUT_CONTENT.mission}
+                <span className="editorial-quote-mark" aria-hidden="true">”</span>
+              </blockquote>
+            </figure>
           </div>
 
-          <div data-reveal="auto" data-reveal-delay="2" className="luxury-card rounded-2xl border border-ivory-200 bg-white p-7 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">
-              Mission
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-ink-900">
-              {ABOUT_CONTENT.mission}
-            </p>
-          </div>
-
-          <div data-reveal="auto" data-reveal-delay="3" className="luxury-card luxury-card-dark rounded-2xl border border-ivory-200 bg-navy-900 p-7 text-ivory-50 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
+          <div data-reveal="up" className="about-values mt-9 border-y border-gold-500/30 py-6 sm:py-7">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-500">
               Core Values
-            </p>
-            <ul className="mt-3 space-y-2 text-sm text-ivory-100">
+            </h3>
+            <ul className="about-values__list mt-4 grid gap-y-3 text-sm font-medium text-ink-900 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-5">
               {ABOUT_CONTENT.coreValues.map((value) => (
-                <li key={value} className="flex items-center gap-2.5">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" aria-hidden="true" />
-                  <span>{value}</span>
-                </li>
+                <li key={value} className="about-values__item">{value}</li>
               ))}
             </ul>
           </div>

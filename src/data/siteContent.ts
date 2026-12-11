@@ -19,7 +19,7 @@ export const BRAND_INFO = {
   logoPath: "/assets/brand/logo.png",
   proprietorPhotoPath: "/assets/people/SP_Chidanand.jpg",
   heroVisualPath: "/assets/hero-tumakuru-layout.png",
-  infrastructureVisualPath: "/assets/infrastructure-road.webp",
+  infrastructureVisualPath: "/assets/hero-tumakuru-layout.png",
   journeyVisualPath: "/assets/journey-development.webp",
   expertiseVisualPath: "/assets/expertise-surveying.webp",
 } as const;
