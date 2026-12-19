@@ -8,6 +8,7 @@ export const SECTION_IDS = {
   gallery: "gallery",
   news: "news",
   contact: "contact",
+  officeLocation: "office-location",
 } as const;
 
 export const SITE_METADATA = {

@@ -2,6 +2,9 @@ import { HeroMotion } from "@/components/hero/HeroMotion";
 import Image from "next/image";
 import { BRAND_INFO, HERO_CONTENT } from "@/data/siteContent";
 import { SECTION_IDS } from "@/lib/constants";
+import { TrackedActionLink } from "@/components/projects/TrackedActionLink";
+import { TrackedPhoneLink } from "@/components/ui/TrackedPhoneLink";
+import { BUSINESS_PRIMARY_PHONE_HREF } from "@/lib/contact";
 
 export function Hero() {
   return (
@@ -42,13 +45,11 @@ export function Hero() {
             </p>
 
             <div className="hero-actions" data-hero-reveal="actions">
-              <a href={HERO_CONTENT.primaryCta.href} className="hero-primary-cta luxury-action">
-                <span>{HERO_CONTENT.primaryCta.label}</span>
-                <span className="hero-cta-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a href={HERO_CONTENT.secondaryCta.href} className="hero-secondary-cta luxury-action">
-                {HERO_CONTENT.secondaryCta.label}
-              </a>
+              {BUSINESS_PRIMARY_PHONE_HREF ? (
+                <TrackedPhoneLink href={BUSINESS_PRIMARY_PHONE_HREF} className="hero-primary-cta luxury-action">Call Now</TrackedPhoneLink>
+              ) : (
+                <TrackedActionLink href={HERO_CONTENT.secondaryCta.href} event="general_enquiry_click" className="hero-primary-cta luxury-action">Contact Us</TrackedActionLink>
+              )}
             </div>
           </div>
 

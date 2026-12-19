@@ -15,10 +15,10 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
 ];
 
 export const MORE_NAV_ITEMS: NavItem[] = [
+  { label: "Projects", href: "/projects", sectionId: "projects" },
   { label: "Our Journey", href: `#${SECTION_IDS.journey}`, sectionId: SECTION_IDS.journey },
   { label: "Why Choose Spoorthy", href: `#${SECTION_IDS.whyChoose}`, sectionId: SECTION_IDS.whyChoose },
   { label: "Gallery", href: `#${SECTION_IDS.gallery}`, sectionId: SECTION_IDS.gallery },
-  { label: "News & Updates", href: `#${SECTION_IDS.news}`, sectionId: SECTION_IDS.news },
 ];
 
 export const ALL_NAV_ITEMS: NavItem[] = [...PRIMARY_NAV_ITEMS, ...MORE_NAV_ITEMS];

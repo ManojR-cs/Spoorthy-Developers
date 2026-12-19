@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 const ENTRANCE_FALLBACK_MS = 4200;
 
 export function ScrollRevealOrchestrator() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const root = document.documentElement;
     const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
@@ -146,9 +149,8 @@ export function ScrollRevealOrchestrator() {
       entranceObserver?.disconnect();
       if (entranceFallback !== undefined) window.clearTimeout(entranceFallback);
       observer?.disconnect();
-      root.classList.remove("reveal-ready");
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

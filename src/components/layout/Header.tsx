@@ -2,10 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ALL_NAV_ITEMS, MORE_NAV_ITEMS, PRIMARY_NAV_ITEMS } from "@/data/navigation";
 import { SECTION_IDS } from "@/lib/constants";
+import { trackWebsiteAction } from "@/lib/analytics";
 
 export function Header() {
+  const pathname = usePathname();
+  const sectionHref = (href: string) => href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>(SECTION_IDS.hero);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
@@ -92,7 +96,7 @@ export function Header() {
     >
       <div className="container-editorial flex items-center justify-between gap-4">
         <a
-          href={`#${SECTION_IDS.hero}`}
+          href={sectionHref(`#${SECTION_IDS.hero}`)}
           onClick={() => setIsMobileOpen(false)}
           className="header-brand group inline-flex min-w-0 items-center gap-2.5 rounded-lg px-1 py-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 sm:gap-3"
           aria-label="Spoorthy Developers — Back to top"
@@ -114,13 +118,14 @@ export function Header() {
         {/* Desktop Navigation */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
           {PRIMARY_NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.sectionId;
+            const isActive = activeSection === item.sectionId ||
+              (item.sectionId === "projects" && pathname.startsWith("/projects"));
             return (
               <a
                 key={item.sectionId}
-                href={item.href}
+                href={sectionHref(item.href)}
                 aria-current={isActive ? "location" : undefined}
-                className={`rounded-md px-3.5 py-2 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 ${
+                className={`header-desktop-link rounded-md px-3.5 py-2 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 ${
                   isActive
                     ? "text-gold-300"
                     : "text-ivory-50/90 hover:text-gold-300"
@@ -137,8 +142,9 @@ export function Header() {
               type="button"
               aria-expanded={isMoreOpen}
               aria-haspopup="menu"
+              data-active={isMoreActive ? "true" : undefined}
               onClick={() => setIsMoreOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 ${
+              className={`header-desktop-more inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 ${
                 isMoreActive || isMoreOpen
                   ? "text-gold-300"
                   : "text-ivory-50/90 hover:text-gold-300"
@@ -168,17 +174,19 @@ export function Header() {
                 className="absolute right-0 mt-2 w-56 rounded-xl border border-gold-400/25 bg-navy-950 p-2 shadow-2xl"
               >
                 {MORE_NAV_ITEMS.map((item) => {
-                  const isActive = activeSection === item.sectionId;
+                  const isActive = activeSection === item.sectionId ||
+                    (item.sectionId === "projects" && pathname.startsWith("/projects"));
                   return (
                     <a
                       key={item.sectionId}
                       role="menuitem"
-                      href={item.href}
+                      href={sectionHref(item.href)}
                       onClick={() => setIsMoreOpen(false)}
-                      className={`block rounded-lg px-3.5 py-2.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 ${
+                      aria-current={isActive ? "location" : undefined}
+                      className={`header-desktop-dropdown-link block rounded-lg px-3.5 py-2.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 ${
                         isActive
-                          ? "bg-navy-800 text-gold-300 font-medium"
-                          : "text-ivory-50/90 hover:bg-navy-800/80 hover:text-gold-300"
+                          ? "text-gold-300 font-medium"
+                          : "text-ivory-50/90 hover:text-gold-300"
                       }`}
                     >
                       {item.label}
@@ -192,7 +200,8 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <a
-            href={`#${SECTION_IDS.contact}`}
+            href={sectionHref(`#${SECTION_IDS.contact}`)}
+            onClick={() => trackWebsiteAction({ event: "general_enquiry_click" })}
             className="hidden sm:inline-flex items-center justify-center rounded-full border border-gold-400/70 bg-gold-400/15 px-5 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-300 transition hover:bg-gold-400 hover:text-navy-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
           >
             Enquire Now
@@ -231,11 +240,12 @@ export function Header() {
               Main Sections
             </p>
             {PRIMARY_NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.sectionId;
+              const isActive = activeSection === item.sectionId ||
+                (item.sectionId === "projects" && pathname.startsWith("/projects"));
               return (
                 <a
                   key={item.sectionId}
-                  href={item.href}
+                  href={sectionHref(item.href)}
                   onClick={() => setIsMobileOpen(false)}
                   className={`rounded-lg px-3 py-3 text-base font-medium transition-colors ${
                     isActive
@@ -258,7 +268,7 @@ export function Header() {
               return (
                 <a
                   key={item.sectionId}
-                  href={item.href}
+                  href={sectionHref(item.href)}
                   onClick={() => setIsMobileOpen(false)}
                   className={`rounded-lg px-3 py-3 text-base font-medium transition-colors ${
                     isActive
@@ -272,8 +282,11 @@ export function Header() {
             })}
 
             <a
-              href={`#${SECTION_IDS.contact}`}
-              onClick={() => setIsMobileOpen(false)}
+              href={sectionHref(`#${SECTION_IDS.contact}`)}
+              onClick={() => {
+                trackWebsiteAction({ event: "general_enquiry_click" });
+                setIsMobileOpen(false);
+              }}
               className="mt-5 inline-flex items-center justify-center rounded-full bg-gold-400 px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.18em] text-navy-950 transition hover:bg-gold-300"
             >
               Enquire Now

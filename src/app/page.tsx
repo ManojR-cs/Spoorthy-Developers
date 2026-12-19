@@ -3,11 +3,10 @@ import { ContactEnquiry } from "@/components/sections/ContactEnquiry";
 import { Gallery } from "@/components/sections/Gallery";
 import { Hero } from "@/components/sections/Hero";
 import { Infrastructure } from "@/components/sections/Infrastructure";
-import { NewsUpdates } from "@/components/sections/NewsUpdates";
+import { OfficeLocation } from "@/components/sections/OfficeLocation";
 import { OurExpertise } from "@/components/sections/OurExpertise";
 import { OurJourney } from "@/components/sections/OurJourney";
 import { WhyChoose } from "@/components/sections/WhyChoose";
-import { ScrollRevealOrchestrator } from "@/components/motion/ScrollRevealOrchestrator";
 
 export default function Home() {
   return (
@@ -21,10 +20,9 @@ export default function Home() {
         <Infrastructure />
         <WhyChoose />
         <Gallery />
-        <NewsUpdates />
+        <OfficeLocation />
         <ContactEnquiry />
       </main>
-      <ScrollRevealOrchestrator />
     </>
   );
 }

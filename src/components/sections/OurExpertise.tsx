@@ -6,7 +6,7 @@ export function OurExpertise() {
   return (
     <section
       id={SECTION_IDS.expertise}
-      className="scroll-mt-24 bg-white py-16 text-ink-900 sm:py-20 lg:py-20"
+      className="expertise-section scroll-mt-24 bg-white py-16 text-ink-900 sm:py-20 lg:py-20"
     >
       <div className="container-editorial">
         <SectionHeading
@@ -20,9 +20,8 @@ export function OurExpertise() {
           {EXPERTISE_CONTENT.pillars.map((pillar, index) => (
             <article
               key={pillar.title}
-              data-reveal="auto"
-              data-reveal-delay={String((index % 4) + 1)}
-              className="luxury-card flex flex-col justify-between rounded-2xl border border-ivory-200 bg-ivory-50/70 p-6 sm:p-7"
+              data-reveal="up"
+              className="expertise-card luxury-card flex flex-col justify-between rounded-2xl border border-ivory-200 bg-ivory-50/70 p-6 sm:p-7"
             >
               <div>
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-400/50 bg-navy-900 font-mono text-xs font-semibold text-gold-300">

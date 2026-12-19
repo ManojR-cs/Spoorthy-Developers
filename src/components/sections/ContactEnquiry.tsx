@@ -4,9 +4,12 @@ import { FormEvent, useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CONTACT_CONTENT } from "@/data/siteContent";
 import { SECTION_IDS } from "@/lib/constants";
+import { createWhatsAppHref } from "@/lib/whatsapp";
+import { trackWebsiteAction } from "@/lib/analytics";
 
 export function ContactEnquiry() {
   const [submittedNotice, setSubmittedNotice] = useState(false);
+  const generalWhatsAppHref = createWhatsAppHref("Hello Spoorthy Developers, I would like information about your developments.");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -63,6 +66,7 @@ export function ContactEnquiry() {
                     <a
                       key={phone}
                       href={`tel:+91${phone}`}
+                      onClick={() => trackWebsiteAction({ event: "phone_click" })}
                       className="gold-link inline-flex w-fit items-center gap-2 text-sm font-medium text-ivory-50 transition hover:text-gold-300 sm:text-base"
                     >
                       <span>+91 {phone}</span>
@@ -71,6 +75,21 @@ export function ContactEnquiry() {
                 </div>
               </div>
             </div>
+
+            {generalWhatsAppHref ? (
+              <a
+                className="project-action project-action--whatsapp mt-5"
+                href={generalWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  trackWebsiteAction({ event: "whatsapp_click" });
+                  trackWebsiteAction({ event: "general_enquiry_click" });
+                }}
+              >
+                Enquire on WhatsApp
+              </a>
+            ) : null}
           </div>
 
           <div className="lg:col-span-7" data-reveal="right">

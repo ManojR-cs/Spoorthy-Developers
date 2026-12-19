@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { ALL_NAV_ITEMS } from "@/data/navigation";
 import { BRAND_INFO, CONTACT_CONTENT } from "@/data/siteContent";
+import { TrackedExternalLink } from "@/components/projects/TrackedExternalLink";
+import { TrackedPhoneLink } from "@/components/ui/TrackedPhoneLink";
+import { getOfficeDirectionsUrl } from "@/lib/googleMaps";
 
 export function Footer() {
   return (
@@ -32,7 +35,7 @@ export function Footer() {
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-1">
               {ALL_NAV_ITEMS.map((item) => (
                 <li key={item.sectionId}>
-                  <a href={item.href} className="footer-editorial-link">
+                  <a href={item.href.startsWith("#") ? `/${item.href}` : item.href} className="footer-editorial-link">
                     {item.label}
                   </a>
                 </li>
@@ -50,6 +53,13 @@ export function Footer() {
                   </span>
                 ))}
               </p>
+              <TrackedExternalLink
+                href={getOfficeDirectionsUrl()}
+                event="google_maps_directions_click"
+                className="footer-editorial-link footer-office-map-link inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4"
+              >
+                View Office Location
+              </TrackedExternalLink>
             </address>
           </div>
 
@@ -63,9 +73,9 @@ export function Footer() {
               </p>
               <div className="flex flex-wrap gap-x-4 gap-y-2">
                 {CONTACT_CONTENT.phones.map((phone) => (
-                  <a key={phone} href={`tel:+91${phone}`} className="footer-editorial-link whitespace-nowrap">
+                  <TrackedPhoneLink key={phone} href={`tel:+91${phone}`} className="footer-editorial-link whitespace-nowrap">
                     {phone}
-                  </a>
+                  </TrackedPhoneLink>
                 ))}
               </div>
             </address>

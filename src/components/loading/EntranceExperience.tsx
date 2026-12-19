@@ -104,7 +104,6 @@ export function EntranceExperience() {
           fill
           priority
           sizes="100vw"
-          unoptimized
           className="entrance-backdrop-image"
           draggable={false}
         />
