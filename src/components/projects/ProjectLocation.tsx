@@ -4,15 +4,14 @@ import { MapLocationCard } from "@/components/ui/MapLocationCard";
 export function ProjectLocation({ project }: { project: ProjectRecord }) {
   return (
     <section className="project-location project-facts__section" aria-labelledby={`location-${project.slug}`}>
-      <p className="project-facts__eyebrow">Location reference</p>
-      <h2 id={`location-${project.slug}`} className="project-facts__title">Google Maps reference</h2>
-      {project.mapReference.sourceLabel ? (
-        <p className="project-facts__label">Source label: {project.mapReference.sourceLabel}</p>
-      ) : null}
+      <p className="project-facts__eyebrow">Map reference</p>
+      <h2 id={`location-${project.slug}`} className="project-facts__title">
+        {project.mapReference.sourceLabel ?? "Location reference"}
+      </h2>
       <MapLocationCard
-        eyebrow="Unverified project reference"
+        eyebrow="Map reference"
         title={project.mapReference.sourceLabel ?? project.name}
-        description="Map reference provided; exact project location pending confirmation. This reference does not establish the development address or boundary."
+        description="Explore the map reference supplied for this development."
         actions={[
           {
             href: project.mapReference.url,

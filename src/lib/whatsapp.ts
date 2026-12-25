@@ -1,8 +1,6 @@
-/** Business number must be supplied and confirmed by the client. Use digits only. */
-const configuredNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
+import { CONFIRMED_PRIMARY_PHONE } from "@/lib/contact";
 
-export const BUSINESS_WHATSAPP_NUMBER =
-  configuredNumber.length >= 8 && configuredNumber.length <= 15 ? configuredNumber : null;
+export const BUSINESS_WHATSAPP_NUMBER = `91${CONFIRMED_PRIMARY_PHONE}`;
 
 export function createWhatsAppHref(message: string): string | null {
   if (!BUSINESS_WHATSAPP_NUMBER) return null;

@@ -1,9 +1,9 @@
 "use client";
 
-import { CONTACT_CONTENT } from "@/data/siteContent";
 import type { ProjectRecord } from "@/data/projects";
 import { createWhatsAppHref } from "@/lib/whatsapp";
 import { trackWebsiteAction } from "@/lib/analytics";
+import { BUSINESS_PRIMARY_PHONE_HREF } from "@/lib/contact";
 
 interface ProjectActionsProps {
   project?: ProjectRecord;
@@ -31,16 +31,18 @@ export function ProjectActions({ project, compact = false }: ProjectActionsProps
           }}
           aria-label={project ? `Enquire about ${project.name} on WhatsApp` : "Enquire with Spoorthy Developers on WhatsApp"}
         >
-          WhatsApp enquiry
+          Enquire Now
         </a>
       ) : null}
-      <div className="project-actions__phones" aria-label="Call Spoorthy Developers">
-        {CONTACT_CONTENT.phones.map((phone) => (
-          <a key={phone} className="project-action project-action--phone" href={`tel:+91${phone}`} onClick={() => trackWebsiteAction({ event: "phone_click", ...(project ? { projectSlug: project.slug } : {}) })}>
-            Call +91 {phone}
-          </a>
-        ))}
-      </div>
+      {BUSINESS_PRIMARY_PHONE_HREF ? (
+        <a
+          className="project-action project-action--phone"
+          href={BUSINESS_PRIMARY_PHONE_HREF}
+          onClick={() => trackWebsiteAction({ event: "phone_click", ...(project ? { projectSlug: project.slug } : {}) })}
+        >
+          Call Now
+        </a>
+      ) : null}
     </div>
   );
 }

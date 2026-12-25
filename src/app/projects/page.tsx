@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ProjectCatalog } from "@/components/projects/ProjectCatalog";
 import { ProjectActions } from "@/components/projects/ProjectActions";
+import { PortfolioHero } from "@/components/projects/PortfolioHero";
 import { PROJECTS } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -26,13 +27,21 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main className="projects-page overflow-x-clip">
-      <section className="projects-listing container-editorial" aria-labelledby="projects-title">
-        <div className="projects-listing__intro" data-reveal="up">
-          <p className="project-eyebrow">Spoorthy Developers · Project directory</p>
-          <h1 id="projects-title" className="projects-listing__title font-display">Developments</h1>
-          <p className="projects-listing__lead">
-            Explore the twelve development names and supplied map references. Map references have not been verified as project locations or boundaries.
-          </p>
+      <PortfolioHero
+        className="portfolio-hero--listing"
+        titleId="projects-title"
+        eyebrow="Spoorthy Developers · Development portfolio"
+        title="Our Developments"
+        description="Explore the residential plotted layouts and planned townships presented in the Spoorthy Developers portfolio."
+        actions={<a className="hero-secondary-cta" href="#development-collection">Explore Projects</a>}
+      />
+      <section className="projects-listing container-editorial" aria-label="Development portfolio">
+        <div id="development-collection" className="projects-listing__collection-heading" data-reveal="up">
+          <div>
+            <p className="project-eyebrow">The collection</p>
+            <h2 className="font-display">Find a development</h2>
+          </div>
+          <p>Search the directory by its recorded project name, or browse the supplied map-reference type.</p>
         </div>
         <ProjectCatalog projects={PROJECTS} />
         <div className="projects-general-enquiry">

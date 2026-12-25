@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CONTACT_CONTENT } from "@/data/siteContent";
 import { SECTION_IDS } from "@/lib/constants";
@@ -8,12 +8,24 @@ import { createWhatsAppHref } from "@/lib/whatsapp";
 import { trackWebsiteAction } from "@/lib/analytics";
 
 export function ContactEnquiry() {
-  const [submittedNotice, setSubmittedNotice] = useState(false);
   const generalWhatsAppHref = createWhatsAppHref("Hello Spoorthy Developers, I would like information about your developments.");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmittedNotice(true);
+    const values = new FormData(event.currentTarget);
+    const subject = "Plot Enquiry - Spoorthy Developers";
+    const body = [
+      `Name: ${values.get("name") ?? ""}`,
+      `Phone: ${values.get("phone") ?? ""}`,
+      `Email: ${values.get("email") ?? ""}`,
+      "",
+      "Enquiry:",
+      `${values.get("message") ?? ""}`,
+    ].join("\n");
+    const mailto = new URL(`mailto:${CONTACT_CONTENT.email}`);
+    mailto.searchParams.set("subject", subject);
+    mailto.searchParams.set("body", body);
+    window.location.href = mailto.toString();
   };
 
   return (
@@ -101,7 +113,7 @@ export function ContactEnquiry() {
                 Send an Enquiry
               </h3>
               <p className="mt-2 text-sm text-ivory-200/75">
-                Share your details below or reach our Tumakuru office directly by phone or email.
+                Your email app will open with your details prepared. Review and send the message to reach our Tumakuru office.
               </p>
 
               <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -166,7 +178,7 @@ export function ContactEnquiry() {
                   type="submit"
                   className="luxury-action inline-flex items-center justify-center rounded-full bg-gold-400 px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.16em] text-navy-950 transition hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
                 >
-                  Request Callback
+                  Open Email App
                 </button>
                 <a
                   href={`mailto:${CONTACT_CONTENT.email}?subject=Plot%20Enquiry%20-%20Spoorthy%20Developers`}
@@ -176,22 +188,6 @@ export function ContactEnquiry() {
                 </a>
               </div>
 
-              {submittedNotice ? (
-                <div
-                  role="status"
-                  className="mt-5 rounded-xl border border-gold-400/40 bg-navy-950/90 p-4 text-sm text-ivory-100"
-                >
-                  Online form delivery is not yet connected to a backend service. Please call{" "}
-                  <a href={`tel:+91${CONTACT_CONTENT.phones[0]}`} className="font-semibold text-gold-300 underline">
-                    {CONTACT_CONTENT.phones[0]}
-                  </a>{" "}
-                  or email{" "}
-                  <a href={`mailto:${CONTACT_CONTENT.email}`} className="font-semibold text-gold-300 underline">
-                    {CONTACT_CONTENT.email}
-                  </a>{" "}
-                  for immediate assistance.
-                </div>
-              ) : null}
             </form>
           </div>
         </div>

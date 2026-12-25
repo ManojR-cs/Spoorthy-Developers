@@ -7,8 +7,8 @@ import { SECTION_IDS } from "@/lib/constants";
 
 const galleryRows: readonly (readonly ProjectImageId[])[] = [
   ["illustrative-township-aerial", "illustrative-residential-home", "illustrative-landscaped-road", "illustrative-residential-area"],
-  ["illustrative-landscaped-road", "illustrative-township-aerial", "illustrative-residential-area", "illustrative-residential-home"],
-  ["illustrative-residential-area", "illustrative-landscaped-road", "illustrative-residential-home", "illustrative-township-aerial"],
+  ["illustrative-community-aerial", "illustrative-township-aerial", "illustrative-community-streets", "illustrative-landscaped-road"],
+  ["illustrative-residential-area", "illustrative-community-streets", "illustrative-residential-home", "illustrative-community-aerial"],
 ];
 
 export function Gallery() {
@@ -25,19 +25,16 @@ export function Gallery() {
           intro={GALLERY_CONTENT.intro}
           theme="dark"
         />
-        <p className="gallery-disclosure" data-reveal="up">
-          All photographs below are illustrative references only and do not depict verified Spoorthy Developers projects.
-        </p>
       </div>
 
-      <div className="gallery-marquee" aria-label="Illustrative residential development imagery">
+      <div className="gallery-marquee" aria-label="Residential development gallery">
         {galleryRows.map((row, rowIndex) => (
           <div
             className={`gallery-marquee__viewport gallery-marquee__viewport--${rowIndex + 1}`}
             key={`gallery-row-${rowIndex + 1}`}
             tabIndex={0}
             role="region"
-            aria-label={`Illustrative image row ${rowIndex + 1}. Focus to pause movement.`}
+            aria-label={`Gallery row ${rowIndex + 1}. Focus to pause movement.`}
           >
             <div className="gallery-marquee__track">
               {[false, true].map((isDuplicate) => (

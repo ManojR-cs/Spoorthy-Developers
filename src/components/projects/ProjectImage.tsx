@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { PROJECT_IMAGE_REGISTRY } from "@/data/projectImages";
 import type { ProjectRecord } from "@/data/projects";
@@ -18,6 +21,7 @@ export function ProjectImage({
   priority = false,
   variant = "card",
 }: ProjectImageProps) {
+  const [imageFailed, setImageFailed] = useState(false);
   const imageId = imageIdOverride ?? project.images[0];
   const image = imageId ? PROJECT_IMAGE_REGISTRY[imageId] : undefined;
 
@@ -26,18 +30,20 @@ export function ProjectImage({
   return (
     <div className={`project-image project-image--${variant}`}>
       <div className="project-image__frame">
-        <Image
-          src={image.path}
-          alt={image.alt}
-          fill
-          priority={priority}
-          sizes={sizes}
-          className="project-image__asset"
-        />
+        {imageFailed ? (
+          <div className="project-image__fallback" role="img" aria-label={image.alt} />
+        ) : (
+          <Image
+            src={image.path}
+            alt={image.alt}
+            fill
+            priority={priority}
+            sizes={sizes}
+            className="project-image__asset"
+            onError={() => setImageFailed(true)}
+          />
+        )}
       </div>
-      <p className="project-image__disclosure">
-        {image.disclosure}
-      </p>
     </div>
   );
 }

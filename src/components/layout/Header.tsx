@@ -88,10 +88,10 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 bg-navy-950 transition-all duration-300 ${
         isScrolled || isMobileOpen
-          ? "glass-header bg-navy-950 py-3"
-          : "border-b border-transparent bg-gradient-to-b from-navy-950/80 via-navy-950/40 to-transparent py-4 lg:py-5"
+          ? "glass-header border-b border-gold-400/25 py-3"
+          : "border-b border-gold-400/20 py-4 lg:py-5"
       }`}
     >
       <div className="container-editorial flex items-center justify-between gap-4">

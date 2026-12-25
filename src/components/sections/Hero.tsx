@@ -5,6 +5,7 @@ import { SECTION_IDS } from "@/lib/constants";
 import { TrackedActionLink } from "@/components/projects/TrackedActionLink";
 import { TrackedPhoneLink } from "@/components/ui/TrackedPhoneLink";
 import { BUSINESS_PRIMARY_PHONE_HREF } from "@/lib/contact";
+import Link from "next/link";
 
 export function Hero() {
   return (
@@ -50,6 +51,7 @@ export function Hero() {
               ) : (
                 <TrackedActionLink href={HERO_CONTENT.secondaryCta.href} event="general_enquiry_click" className="hero-primary-cta luxury-action">Contact Us</TrackedActionLink>
               )}
+              <Link href="/projects" className="hero-secondary-cta">Explore Projects</Link>
             </div>
           </div>
 

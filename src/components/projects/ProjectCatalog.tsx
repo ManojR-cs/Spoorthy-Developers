@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { ProjectRecord } from "@/data/projects";
-import { ProjectCard } from "@/components/projects/ProjectCard";
+import { ProjectPortfolioEntry } from "@/components/projects/ProjectPortfolioEntry";
 
 type MapFilter = "all" | "place-reference" | "coordinates-only";
 type SortOrder = "name-ascending" | "name-descending";
@@ -16,7 +16,8 @@ export function ProjectCatalog({ projects }: { projects: readonly ProjectRecord[
     const normalizedQuery = query.trim().toLocaleLowerCase();
     return [...projects
       .filter((project) => {
-        const matchesName = project.name.toLocaleLowerCase().includes(normalizedQuery);
+        const searchableFields = [project.name, project.mapReference.sourceLabel ?? ""];
+        const matchesName = searchableFields.some((field) => field.toLocaleLowerCase().includes(normalizedQuery));
         const matchesMapType = mapFilter === "all" || project.mapReference.kind === mapFilter;
         return matchesName && matchesMapType;
       })]
@@ -32,6 +33,7 @@ export function ProjectCatalog({ projects }: { projects: readonly ProjectRecord[
     setMapFilter("all");
     setSortOrder("name-ascending");
   };
+  const hasActiveFilters = query.trim().length > 0 || mapFilter !== "all" || sortOrder !== "name-ascending";
 
   return (
     <>
@@ -39,6 +41,7 @@ export function ProjectCatalog({ projects }: { projects: readonly ProjectRecord[
         <label className="project-catalog-field">
           <span>Search developments</span>
           <input
+            className={query.trim() ? "is-active" : undefined}
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -47,29 +50,29 @@ export function ProjectCatalog({ projects }: { projects: readonly ProjectRecord[
         </label>
         <label className="project-catalog-field">
           <span>Map reference type</span>
-          <select value={mapFilter} onChange={(event) => setMapFilter(event.target.value as MapFilter)}>
-            <option value="all">All supplied references</option>
-            <option value="place-reference">Reference includes a place label</option>
-            <option value="coordinates-only">Coordinate pin only</option>
+          <select className={mapFilter !== "all" ? "is-active" : undefined} value={mapFilter} onChange={(event) => setMapFilter(event.target.value as MapFilter)}>
+            <option value="all">All map references</option>
+            <option value="place-reference">Place name shown</option>
+            <option value="coordinates-only">Location reference</option>
           </select>
         </label>
         <label className="project-catalog-field">
           <span>Sort developments</span>
-          <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value as SortOrder)}>
+          <select className={sortOrder !== "name-ascending" ? "is-active" : undefined} value={sortOrder} onChange={(event) => setSortOrder(event.target.value as SortOrder)}>
             <option value="name-ascending">Name: A to Z</option>
             <option value="name-descending">Name: Z to A</option>
           </select>
         </label>
-        <button type="button" className="project-catalog-reset" onClick={resetFilters}>
+        <button type="button" className={`project-catalog-reset${hasActiveFilters ? " is-active" : ""}`} onClick={resetFilters}>
           Reset filters
         </button>
       </div>
       <p className="project-catalog-note" aria-live="polite">
-        Showing {visibleProjects.length} of {projects.length} developments. Map references are unverified and do not confirm project boundaries.
+        Showing {visibleProjects.length} of {projects.length} developments.
       </p>
       {visibleProjects.length ? (
         <div className="project-catalog-grid">
-          {visibleProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
+          {visibleProjects.map((project, index) => <ProjectPortfolioEntry key={project.slug} project={project} index={index} />)}
         </div>
       ) : (
         <div className="project-catalog-empty" role="status">

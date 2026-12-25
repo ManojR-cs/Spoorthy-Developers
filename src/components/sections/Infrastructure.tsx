@@ -35,9 +35,6 @@ export function Infrastructure() {
             intro={INFRASTRUCTURE_CONTENT.intro}
             theme="dark"
           />
-          <p data-reveal="right" className="max-w-sm border-l border-gold-400/50 pl-4 text-sm leading-relaxed text-ivory-200/75 lg:text-right">
-            {INFRASTRUCTURE_CONTENT.disclaimer}
-          </p>
         </div>
 
         <div className="infrastructure-layout mt-10 grid items-stretch gap-9 lg:mt-14 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
@@ -45,7 +42,7 @@ export function Infrastructure() {
             <div className="infrastructure-visual__frame luxury-image-frame cinematic-image-frame relative aspect-[4/3] overflow-hidden rounded-2xl border border-gold-400/30 bg-navy-900 sm:aspect-[16/10] lg:aspect-auto lg:min-h-[34rem]" data-luxury-image>
               <Image
                 src={BRAND_INFO.infrastructureVisualPath}
-                alt="Illustrative aerial view of a planned plotted township"
+                alt="Aerial view of a planned residential township"
                 fill
                 sizes="(max-width: 1023px) 100vw, 44vw"
                 className="object-cover"
